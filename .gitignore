@@ -11,6 +11,17 @@ node_modules
 dist
 dist-ssr
 *.local
+*.tsbuildinfo
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Tooling artifacts (design audits, graph output, lint reports)
+detection-results.json
+graphify-out/
+.impeccable/review/
 
 # Editor directories and files
 .vscode/*
