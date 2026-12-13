@@ -23,6 +23,12 @@ detection-results.json
 graphify-out/
 .impeccable/review/
 
+# Build / runtime artifacts
+dist/
+dist-ssr/
+*.tsbuildinfo
+node_modules
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
