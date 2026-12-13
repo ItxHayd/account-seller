@@ -1,13 +1,20 @@
 @import "tailwindcss";
 
 /*
+ * Web fonts are loaded via a <link> tag in index.html so the CSS bundler
+ * doesn't strip a remote @import during production builds.
+ * "Cal Sans" is not on Google Fonts — the display stack falls through to
+ * Space Grotesk / Syne.
+ */
+
+/*
  * Assetora design tokens — Tailwind CSS v4 theme configuration.
  * Bold/Editorial marketplace direction: distinctive display type, richer depth, expressive motion.
  */
 
 @theme {
-  /* Typography — Display face for editorial headlines, Inter for UI */
-  --font-display: "Cal Sans", "Space Grotesk", "Syne", ui-sans-serif, system-ui, sans-serif;
+  /* Typography — Space Grotesk / Syne as display faces, system sans for UI */
+  --font-display: "Space Grotesk", "Syne", ui-sans-serif, system-ui, sans-serif;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
@@ -100,41 +107,6 @@
   --z-popover: 600;
   --z-tooltip: 700;
   --z-toast: 800;
-}
-
-/* 
- * Load display font via font-face for self-hosting
- * In production, replace with actual self-hosted font files
- */
-@font-face {
-  font-family: "Cal Sans";
-  src: url("https://cdn.jsdelivr.net/gh/calcom/cal.com@main/packages/design-system/src/font/CalSans-SemiBold.woff2") format("woff2");
-  font-weight: 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cal Sans";
-  src: url("https://cdn.jsdelivr.net/gh/calcom/cal.com@main/packages/design-system/src/font/CalSans-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Space Grotesk";
-  src: url("https://fonts.gstatic.com/s/spacegrotesk/v20/VdGHAYiaXLs2wGNmf2V_maI1Cp4.woff2") format("woff2");
-  font-weight: 300 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Syne";
-  src: url("https://fonts.gstatic.com/s/syne/v14/yg10eCwQY5GkA3_s1bZ-Lw.woff2") format("woff2");
-  font-weight: 400 800;
-  font-display: swap;
-}
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("https://fonts.gstatic.com/s/jetbrainsmono/v23/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKk.woff2") format("woff2");
-  font-weight: 400 700;
-  font-display: swap;
 }
 
 @layer base {

@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { api } from "../utils/api";
+import { api, supabase } from "../utils/api";
 import type { AuthState, RegisterInput, User, UserProfile } from "../types";
 
 const TOKEN_KEY = "assetora_token";
@@ -30,43 +30,62 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Hydrate the session from storage, then confirm it is still valid server-side.
+  // Hydrate the session from Supabase session / local storage
   useEffect(() => {
-    const token = localStorage.getItem(TOKEN_KEY);
-    const stored = readStoredUser();
-
-    if (!token || !stored) {
-      setIsLoading(false);
-      return;
-    }
-
-    setUser(stored);
-    setIsAuthenticated(true);
-    setIsLoading(false);
-
-    // Reconcile with the API so revoked accounts and role changes take effect.
     let cancelled = false;
-    void api
-      .getMe()
-      .then((fresh) => {
+
+    async function initAuth() {
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session?.access_token) {
+          localStorage.setItem(TOKEN_KEY, session.access_token);
+        }
+
+        const fresh = await api.getMe();
         if (cancelled) return;
         setUser(fresh);
+        setIsAuthenticated(true);
         localStorage.setItem(USER_KEY, JSON.stringify(fresh));
-      })
-      .catch((error: unknown) => {
+      } catch {
         if (cancelled) return;
-        // A 401 means the stored token is dead: clear it and sign the user out.
-        const status = (error as { status?: number })?.status;
-        if (status === 401) {
+        const stored = readStoredUser();
+        const token = localStorage.getItem(TOKEN_KEY);
+        if (token && stored) {
+          setUser(stored);
+          setIsAuthenticated(true);
+        } else {
           setUser(null);
           setIsAuthenticated(false);
-          localStorage.removeItem(TOKEN_KEY);
-          localStorage.removeItem(USER_KEY);
         }
-      });
+      } finally {
+        if (!cancelled) setIsLoading(false);
+      }
+    }
+
+    void initAuth();
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, session) => {
+      if (session?.access_token) {
+        localStorage.setItem(TOKEN_KEY, session.access_token);
+        try {
+          const fresh = await api.getMe();
+          setUser(fresh);
+          setIsAuthenticated(true);
+          localStorage.setItem(USER_KEY, JSON.stringify(fresh));
+        } catch {
+          // ignore
+        }
+      } else {
+        setUser(null);
+        setIsAuthenticated(false);
+        localStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(USER_KEY);
+      }
+    });
 
     return () => {
       cancelled = true;
+      subscription.unsubscribe();
     };
   }, []);
 
@@ -130,6 +149,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       localStorage.setItem(USER_KEY, JSON.stringify(next));
       return next;
     });
+    try {
+      const me = await api.getMe();
+      if (me.userProfile) {
+        await supabase.from("user_profiles").update(patch).eq("user_id", me.id);
+      } else {
+        await supabase.from("user_profiles").insert({ user_id: me.id, ...patch });
+      }
+    } catch {
+      // Fallback local update already applied
+    }
   }, []);
 
   const value = useMemo<AuthState>(

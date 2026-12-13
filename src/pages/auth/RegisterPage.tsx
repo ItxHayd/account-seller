@@ -28,6 +28,7 @@ export default function RegisterPage() {
   const initialRole: UserRole = params.get("role") === "seller" ? "seller" : "buyer";
   const [role, setRole] = useState<UserRole>(initialRole);
   const [error, setError] = useState("");
+  const [confirmEmail, setConfirmEmail] = useState("");
 
   const {
     register,
@@ -48,9 +49,46 @@ export default function RegisterPage() {
       });
       navigate(role === "seller" ? "/seller" : "/buyer", { replace: true });
     } catch (err: unknown) {
+      const code = (err as { code?: string })?.code;
+      if (code === "email_confirmation_required") {
+        setConfirmEmail(values.email);
+        return;
+      }
       setError(err instanceof Error ? err.message : "Registration failed. Please try again.");
     }
   };
+
+  if (confirmEmail) {
+    return (
+      <div className="mx-auto max-w-lg px-4 py-16">
+        <div className="text-center">
+          <div className="flex items-center justify-center gap-2.5">
+            <ShieldCheck className="h-6 w-6 text-primary-600" aria-hidden />
+            <h1 className="text-2xl font-bold tracking-tight text-ink">Almost there</h1>
+          </div>
+          <p className="mt-2 text-sm text-slate-600">Your account has been created.</p>
+        </div>
+
+        <Card className="mt-8">
+          <CardBody>
+            <div className="rounded-lg border border-primary-200 bg-primary-50/50 p-4 text-sm text-ink">
+              <p className="font-semibold">Check your inbox</p>
+              <p className="mt-1 text-slate-600">
+                We sent a confirmation link to <span className="font-medium text-ink">{confirmEmail}</span>. Click it to
+                activate your account, then sign in to continue.
+              </p>
+            </div>
+
+            <div className="mt-6 border-t border-line pt-4 text-center text-sm text-slate-600">
+              <Link to="/auth/login" className="font-semibold text-primary-700 hover:text-primary-800">
+                Go to sign in
+              </Link>
+            </div>
+          </CardBody>
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-lg px-4 py-16">

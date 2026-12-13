@@ -531,6 +531,7 @@ function ListingRails() {
               {featured.data.items.map((asset) => (
                 <AnimatedListingCard
                   key={asset.id}
+                  to={`/asset/${asset.slug}`}
                   image={asset.images?.[0] ? { url: asset.images[0].url, alt: asset.images[0].altText ?? asset.title } : undefined}
                   category={asset.category?.name}
                   title={asset.title}
@@ -564,6 +565,7 @@ function ListingRails() {
               {recent.data.items.map((asset) => (
                 <AnimatedListingCard
                   key={asset.id}
+                  to={`/asset/${asset.slug}`}
                   image={asset.images?.[0] ? { url: asset.images[0].url, alt: asset.images[0].altText ?? asset.title } : undefined}
                   category={asset.category?.name}
                   title={asset.title}

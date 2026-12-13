@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Filter, RotateCcw, ShieldCheck, ChevronDown, Loader2, X } from "lucide-react";
 import { useAssets, useCategories } from "../hooks/queries";
+import { useAuth } from "../context/auth-context";
 import type { AssetSort } from "../types";
 import { AnimatedListingCard, AnimatedCard } from "../components/ui/AnimatedCard";
 import Pagination from "../components/ui/Pagination";
@@ -38,6 +39,14 @@ const PRICE_BANDS = [
 export default function MarketplacePage() {
   const [params, setParams] = useSearchParams();
   const { data: categoryData } = useCategories();
+  const { user } = useAuth();
+  // Signed-in sellers/admins go straight to their listings; signed-in buyers
+  // start with seller verification; anonymous visitors register first.
+  const listAssetTarget = user
+    ? user.role === "buyer"
+      ? "/seller/verification"
+      : "/seller/listings"
+    : "/auth/register?role=seller";
   const [searchTerm, setSearchTerm] = useState("");
   const [priceOpen, setPriceOpen] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
@@ -157,7 +166,7 @@ export default function MarketplacePage() {
               </p>
             </div>
             <div className="flex-shrink-0 w-full lg:w-auto">
-              <LinkButton to="/auth/register?role=seller" variant="secondary" size="lg" className="w-full lg:w-auto">
+              <LinkButton to={listAssetTarget} variant="secondary" size="lg" className="w-full lg:w-auto">
                 List your asset
               </LinkButton>
             </div>
@@ -386,6 +395,7 @@ export default function MarketplacePage() {
                   {data.items.map((asset, index) => (
                     <AnimatedListingCard
                       key={asset.id}
+                      to={`/asset/${asset.slug}`}
                       image={asset.images?.[0] ? { url: asset.images[0].url, alt: asset.images[0].altText ?? asset.title } : undefined}
                       category={asset.category?.name}
                       title={asset.title}

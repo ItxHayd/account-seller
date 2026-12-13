@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { useEffect, useRef } from "react";
 import { Loader2, SearchX, TriangleAlert, RotateCcw } from "lucide-react";
 import { LinkButton } from "./Button";
+import { useAuth } from "../../context/auth-context";
 import { gsap } from "gsap";
 import { prefersReducedMotion } from "../../lib/animations";
 
@@ -365,6 +366,13 @@ export function EmptyState({
 
 /** Standard "no results" block for the marketplace grid. */
 export function NoListings({ onReset }: { onReset?: () => void }) {
+  const { user } = useAuth();
+  const listAssetTarget = user
+    ? user.role === "buyer"
+      ? "/seller/verification"
+      : "/seller/listings"
+    : "/auth/register?role=seller";
+
   return (
     <EmptyState
       title="No listings match these filters"
@@ -381,7 +389,7 @@ export function NoListings({ onReset }: { onReset?: () => void }) {
               Clear filters
             </button>
           )}
-          <LinkButton to="/auth/register?role=seller" variant="primary" size="md">
+          <LinkButton to={listAssetTarget} variant="primary" size="md">
             List your asset
           </LinkButton>
         </div>

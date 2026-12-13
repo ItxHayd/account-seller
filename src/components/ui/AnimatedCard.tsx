@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useEffect, useRef, type ReactNode } from "react";
+import { useNavigate } from "react-router-dom";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { prefersReducedMotion, safeAnimate } from "../../lib/animations";
@@ -174,6 +175,8 @@ export interface AnimatedListingCardProps {
   negotiable?: boolean;
   className?: string;
   onClick?: () => void;
+  /** Route to open when the card is clicked (e.g. `/asset/:slug`). */
+  to?: string;
   delay?: number;
 }
 
@@ -191,15 +194,19 @@ export function AnimatedListingCard({
   negotiable,
   className = "",
   onClick,
+  to,
   delay = 0,
 }: AnimatedListingCardProps) {
+  const navigate = useNavigate();
+  const handleCardClick = onClick ?? (to ? () => navigate(to) : undefined);
+
   return (
     <AnimatedCard
       variant="fade-up"
       delay={delay}
       hover="lift"
-      interactive={!!onClick}
-      onClick={onClick}
+      interactive={!!handleCardClick}
+      onClick={handleCardClick}
       className={`group overflow-hidden flex flex-col h-full ${className}`}
     >
       {/* Image */}
