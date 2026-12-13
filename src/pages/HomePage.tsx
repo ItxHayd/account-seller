@@ -19,6 +19,8 @@ import { getBrandName, getBrandTagline } from "../lib/brand";
 import { AnimatedCard, AnimatedListingCard, StaggeredCards, AnimatedStatTile } from "../components/ui/AnimatedCard";
 import { ErrorState, SkeletonGrid } from "../components/ui/States";
 import { LinkButton } from "../components/ui/Button";
+import PageSEO from "../components/PageSEO";
+import JsonLd from "../components/JsonLd";
 import { gsap } from "gsap";
 import { useAnimation, prefersReducedMotion } from "../lib/animations";
 
@@ -725,8 +727,22 @@ function ClosingCta() {
 }
 
 export default function HomePage() {
+  const orgSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": getBrandName(),
+    "url": window.location.origin,
+    "logo": `${window.location.origin}/logo.png`,
+    "description": getBrandTagline(),
+    "sameAs": [
+      "https://twitter.com/assetora",
+      "https://linkedin.com/company/assetora"
+    ]
+  };
+
   return (
-    <>
+    <PageSEO title="Verified Digital Asset Marketplace">
+      <JsonLd data={orgSchema} />
       <Hero />
       <LiveStats />
       <TrustPillars />
@@ -735,6 +751,6 @@ export default function HomePage() {
       <ProcessSection />
       <FaqSection />
       <ClosingCta />
-    </>
+    </PageSEO>
   );
 }

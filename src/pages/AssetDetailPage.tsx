@@ -26,6 +26,8 @@ import Button, { LinkButton } from "../components/ui/Button";
 import { Card, CardBody, CardHeader, CardTitle } from "../components/ui/Card";
 import { ErrorState, Spinner } from "../components/ui/States";
 import ListingCard from "../components/ui/ListingCard";
+import PageSEO from "../components/PageSEO";
+import JsonLd from "../components/JsonLd";
 
 /**
  * Public asset detail. Unauthenticated visitors can browse everything but must
@@ -59,8 +61,49 @@ export default function AssetDetailPage() {
     );
   }
 
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": asset.title,
+    "description": asset.shortDescription,
+    "offers": {
+      "@type": "Offer",
+      "price": asset.askingPrice,
+      "priceCurrency": asset.currency ?? "USD",
+      "availability": "https://schema.org/InStock"
+    }
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Marketplace",
+        "item": `${window.location.origin}/marketplace`
+      },
+      ...(asset.category ? [{
+        "@type": "ListItem",
+        "position": 2,
+        "name": asset.category.name,
+        "item": `${window.location.origin}/marketplace?category=${asset.category.slug}`
+      }] : []),
+      {
+        "@type": "ListItem",
+        "position": asset.category ? 3 : 2,
+        "name": asset.title,
+        "item": window.location.href
+      }
+    ]
+  };
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <PageSEO title={asset.title} description={asset.shortDescription}>
+      <JsonLd data={productSchema} />
+      <JsonLd data={breadcrumbSchema} />
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted">
         <ol className="flex flex-wrap items-center gap-1.5">
           <li>
@@ -284,6 +327,7 @@ export default function AssetDetailPage() {
         <RelatedAssets slug={slug} categoryId={asset.categoryId} />
       </div>
     </div>
+    </PageSEO>
   );
 }
 

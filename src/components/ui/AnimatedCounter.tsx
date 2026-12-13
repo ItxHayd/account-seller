@@ -43,7 +43,7 @@ export function AnimatedCounter({
 }: AnimatedCounterProps) {
   const elementRef = useRef<HTMLSpanElement>(null);
   const [displayValue, setDisplayValue] = useState(0);
-  const [hasAnimated, setHasAnimated] = useState(false);
+  const animatedRef = useRef(false); // ref to track animation state across renders (no re-render)
   const ctxRef = useRef<gsap.Context | null>(null);
 
   useEffect(() => {
@@ -61,7 +61,8 @@ export function AnimatedCounter({
         trigger: element,
         start: "top 90%",
         onEnter: () => {
-          if (hasAnimated && triggerOnce) return;
+          // Only animate once, skip if already animated (track via ref, not state)
+          if (animatedRef.current) return;
           
           const obj = { val: 0 };
           gsap.to(obj, {
@@ -74,7 +75,7 @@ export function AnimatedCounter({
             },
             onComplete: () => {
               setDisplayValue(Number(formatter ? formatter(value) : value.toFixed(decimals)));
-              setHasAnimated(true);
+              animatedRef.current = true; // set via ref, not state
             },
           });
         },
@@ -87,7 +88,7 @@ export function AnimatedCounter({
     return () => {
       ctx.revert();
     };
-  }, [value, decimals, prefix, suffix, duration, triggerOnce, formatter, hasAnimated]);
+  }, [value, decimals, prefix, suffix, duration, triggerOnce, formatter]); // removed hasAnimated from deps
 
   // Sync display value to the target value. The GSAP animation below directly
   // mutates element.textContent via onUpdate during the scroll-triggered count-up,

@@ -10,6 +10,7 @@ import { AnimatedListingCard, AnimatedCard } from "../components/ui/AnimatedCard
 import Pagination from "../components/ui/Pagination";
 import { LinkButton } from "../components/ui/Button";
 import { ErrorState, NoListings, SkeletonGrid } from "../components/ui/States";
+import PageSEO from "../components/PageSEO";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useAnimation, prefersReducedMotion } from "../lib/animations";
@@ -143,6 +144,7 @@ export default function MarketplacePage() {
   }, [data?.items.length]);
 
   return (
+    <PageSEO title={activeCategory ? `${activeCategory.name} Listings` : "Digital Asset Marketplace"}>
     <div className="min-h-screen bg-neutral-50">
       {/* Hero header */}
       <header className="bg-white border-b border-neutral-200 relative overflow-hidden isolate">
@@ -430,5 +432,6 @@ export default function MarketplacePage() {
         </div>
       </div>
     </div>
+    </PageSEO>
   );
 }
