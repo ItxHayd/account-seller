@@ -1,6 +1,6 @@
 # Assetora
 
-![Assetora Hero](docs/)
+![Assetora Hero](<img width="1913" height="947" alt="image" src="https://github.com/user-attachments/assets/6ee55b68-9599-4126-b137-9594a0647656" />)
 
 A premium, secure marketplace platform built for the buying and selling of verified digital assets, including SaaS businesses, e-commerce stores, mobile applications, domains, and content libraries.
 
