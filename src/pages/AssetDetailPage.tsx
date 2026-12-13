@@ -349,7 +349,7 @@ function PurchaseActions({ assetId }: { assetId: string }) {
             value={price}
             onChange={(event) => setPrice(event.target.value)}
             placeholder="Asking price"
-            className="w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-200"
+            className="w-full rounded-lg border border-line bg-white px-3 py-2 text-base sm:text-sm text-ink focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-200"
           />
         </div>
       </div>
@@ -387,7 +387,7 @@ function EnquiryForm({ assetId }: { assetId: string }) {
         value={message}
         onChange={(event) => setMessage(event.target.value)}
         placeholder="Ask about traffic, handover support, tech stack…"
-        className="w-full rounded-md border border-line bg-white p-2 text-xs text-ink placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-primary-400"
+        className="w-full rounded-md border border-line bg-white p-2 text-base sm:text-xs text-ink placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-primary-400"
       />
       <Button size="sm" className="w-full" loading={createEnquiry.isPending} disabled={!message.trim()}>
         Send question

@@ -6,233 +6,263 @@
 
 trustworthy-marketplace
 
+## Direction
+
+**Cobalt & Warm Ivory** — an editorial, light-only design system for a high-trust
+digital-asset marketplace. Warm ivory paper surfaces (`#FFFDF9` cards on a
+`#F4EFE6` canvas) with crisp 1px borders, deep Cobalt primary actions, Verified
+Teal trust signals, and Warm Amber featured highlights. Spec:
+`cobalt_warm_ivory_design_system.md` (the source of truth for palette, type,
+and motion values). Dark mode and the brand-mark emblem are deferred.
+
 ## Tokens
+
+All values live in the single `@theme` block in `src/index.css`. The
+`slate-*` and `neutral-*` ramps are deliberate duplicates of one ivory ramp
+so that ~190 hardcoded default-palette usages reskin via `@theme` value
+remaps without file edits; `red-*`, `green-*`, and `amber-*` default ramps
+are likewise remapped onto the semantic palette.
 
 ### Color
 
+#### Brand (Cobalt)
+
 | Token | Value | Role |
 |-------|-------|------|
-| `--color-primary-50` | `#eef2ff` | Primary tint |
-| `--color-primary-100` | `#e0e7ff` | Primary light |
-| `--color-primary-200` | `#c7d2fe` | Primary lighter |
-| `--color-primary-300` | `#a5b4fc` | Primary muted |
-| `--color-primary-400` | `#818cf8` | Primary mid |
-| `--color-primary-500` | `#6366f1` | Primary brand |
-| `--color-primary-600` | `#4f46e5` | Primary strong |
-| `--color-primary-700` | `#4338ca` | Primary darker |
-| `--color-primary-800` | `#1e293b` | Primary deep |
-| `--color-primary-900` | `#0f172a` | Primary darkest (ink) |
-| `--color-primary` | `#0f172a` | Primary default |
+| `--color-primary-50` | `#dde1ff` | Cobalt-90 tint |
+| `--color-primary-100` | `#b8c4ff` | Cobalt-80 |
+| `--color-primary-200` | `#a5b4f5` | |
+| `--color-primary-300` | `#6d89fa` | Cobalt-60 |
+| `--color-primary-400` | `#3755c3` | Cobalt-40 |
+| `--color-primary-500` | `#1e40af` | Cobalt-30 — single primary action color |
+| `--color-primary-600` | `#1e40af` | Collapsed with 500 (no cobalt step in spec) |
+| `--color-primary-700` | `#002584` | Cobalt-20, hover/strong |
+| `--color-primary-800` | `#001453` | Cobalt-10 |
+| `--color-primary-900` | `#001453` | Collapsed with 800 |
+| `--color-primary-950` | `#000d33` | Deepest cobalt |
+| `--color-primary` | `#1e40af` | Default |
 | `--color-primary-foreground` | `#ffffff` | On-primary |
-| `--color-primary-dark` | `#1e293b` | Primary hover |
-| `--color-secondary` | `#f1f5f9` | Secondary surface |
-| `--color-secondary-foreground` | `#0f172a` | On-secondary |
-| `--color-ink` | `#0f172a` | Body text |
-| `--color-muted` | `#64748b` | Muted text |
-| `--color-line` | `#e2e8f0` | Borders/dividers |
-| `--color-accent` | `#f97316` | Accent (editorial orange) |
-| `--color-accent-foreground` | `#ffffff` | On-accent |
-| `--color-success` | `#16a34a` | Success/positive |
-| `--color-warning` | `#d97706` | Warning/caution |
-| `--color-danger` | `#dc2626` | Error/destructive |
+| `--color-primary-dark` | `#002584` | Hover |
+
+#### Accent (Warm Amber)
+
+| Token | Value | Role |
+|-------|-------|------|
+| `--color-accent` | `#ffdcc3` | Spec amber highlight fill |
+| `--color-accent-400` / `500` | `#ffdcc3` | Collapsed (spec value) |
+| `--color-accent-700` | `#532a00` | On-amber text |
+| `--color-accent-foreground` | `#532a00` | |
+
+Accent is used in fills and gradients only — never as text on light
+backgrounds (its 500/600+ steps fail AA at text sizes).
+
+#### Neutral (Warm Ivory)
+
+| Token | Value | Role |
+|-------|-------|------|
+| `--color-neutral-50` | `#f4efe6` | Page canvas / sunken surface |
+| `--color-neutral-100` | `#efe7d9` | Tonal fill |
+| `--color-neutral-200` / `300` | `#dfd7c8` | Collapsed — single border tone |
+| `--color-neutral-400` | `#c6b99f` | |
+| `--color-neutral-500` / `600` | `#6f6349` | Collapsed — AA body/secondary text (4.81:1 worst case on neutral-100) |
+| `--color-neutral-700` | `#444653` | text-secondary |
+| `--color-neutral-800` | `#2e3541` | border-dark (reserved for dark mode) |
+| `--color-neutral-900` | `#151c27` | on-surface (ink) |
+| `--color-neutral-950` | `#0c141f` | |
+
+The `slate-*` ramp mirrors these exact values.
+
+#### Semantic
+
+| Token | Value | Role |
+|-------|-------|------|
+| `--color-white` | `#fffdf9` | Card surface (never pure white) |
+| `--color-surface` | `#fffdf9` | |
+| `--color-surface-sunken` | `#f4efe6` | Tonal field background |
+| `--color-secondary` | `#f4efe6` | Secondary surface |
+| `--color-ink` | `#151c27` | Body/heading text |
+| `--color-muted` | `#444653` | Secondary text |
+| `--color-line` | `#dfd7c8` | Single border/divider tone |
+| `--color-success` | `#006a63` | Verified Teal |
+| `--color-escrow` | `#99efe5` | Escrow pill background |
+| `--color-on-escrow` | `#003733` | Escrow pill text |
+| `--color-warning` | `#8a4b08` | Caution (amber-600 = same value) |
+| `--color-danger` | `#ba1a1a` | Spec error (red-600 = same value) |
 
 ### Typography
 
-| Token | Value |
-|-------|-------|
-| `--font-sans` | `"Inter", ui-sans-serif, system-ui, sans-serif` |
-| Base size | `1rem` (16px) |
-| Heading weights | `700` (bold) |
-| Body weight | `400` (regular) |
-| Semibold weight | `600` |
+Three families, loaded via `<link>` in `index.html` (Outfit 400–800, Inter
+400–700, IBM Plex Mono 400–600):
 
-### Spacing
+| Token / style | Family | Size/line | Weight | Tracking |
+|---------------|--------|-----------|--------|----------|
+| `--font-display` | Outfit | 44/50 (mobile 32/38) | 700 | −0.02em |
+| headline-lg | Outfit | 28/34 | 700 | −0.02em |
+| headline-md | Outfit | 20/26 | 700 | −0.02em |
+| title-md | Outfit | 16/22 | 700 | −0.01em |
+| `--font-sans` (body) | Inter | 14/20 | 400 | 0 |
+| body-sm | Inter | 12.5/18 | 400 | 0 |
+| label | Inter | 13/18 | 600 | 0 |
+| `--font-mono` prices | IBM Plex Mono | 16/22 | 600 | 0 |
+| `--font-mono` badges | IBM Plex Mono | 12/16 | 600, uppercase | −0.02em |
 
-- Base unit: `4px` (Tailwind default)
-- Card radius: `0.75rem` (`--radius-card`)
-- Section vertical rhythm: `py-14` / `py-16` (3.5rem / 4rem)
-- Container max-width: `max-w-7xl` (80rem / 1280px)
+Minimum readable size: 12px. Prices, counts, and badges set in mono with
+`tabular-nums`. Status badges are uppercase mono (`ESCROW PROTECTED`,
+`FEATURED`).
+
+### Spacing & Layout
+
+- 4px/8px spatial rhythm; section spacing 48px.
+- Container: `--container-max: 75rem` (1200px) with 24px padding
+  (`--container-padding`).
+- Mobile: fluid grid, 16px margins.
+
+### Radii
+
+| Token | Value | Used by |
+|-------|-------|---------|
+| `--radius-card` | 0.75rem (12px) | Cards, panels (`rounded-card`) |
+| `--radius-button` | 0.5rem (8px) | Buttons, inputs |
+| `--radius-badge` | 0.375rem (6px) | Badges, pills |
+
+`rounded-xl` (Tailwind, 12px) equals `rounded-card`; both are the card tone.
 
 ### Shadows
 
-- Card default: `shadow-sm` (`0 1px 2px 0 rgb(0 0 0 / 0.05)`)
-- Card hover: `shadow-md` (`0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)`)
+Tonal separation over heavy shadows; ambient elevation reserved for hovers,
+modals, and popovers:
+
+- `shadow-sm` `0 1px 3px 0 rgb(21 28 39 / 0.05)` — resting cards
+- `shadow-md` `0 2px 6px -1px rgb(21 28 39 / 0.06)` — hover
+- `shadow-lg` / `xl` `0 10px 28px rgb(21 28 39 / 0.06)` — popovers, modals
+- `shadow-glow` — 1px cobalt ring + 30px cobalt bloom (featured cards)
+- `shadow-glow-accent` — same geometry in amber (featured highlights)
+
+### Motion
+
+| Token | Value | Use |
+|-------|-------|-----|
+| `--transition-fast` | 120ms ease-out | State changes (hover, press) |
+| `--transition-base` | 220ms cubic-bezier(0.2,0,0,1) | Surface enter |
+| `--transition-exit` | 150ms cubic-bezier(0.3,0,1,1) | Surface exit |
+| `--transition-slow` | 300ms | Card hover lift |
+
+Button press feedback is GSAP-driven (concrete `rgba()` shadow values,
+intentionally not `var()` — GSAP tweens need interpolatable literals);
+animation logic in the 12 GSAP files is untouched by the reskin.
+
+### Z-index
+
+`--z-dropdown` 100 → `--z-toast` 800 in 100-steps.
 
 ## Components
 
 ### Button
 
-Five variants: `primary`, `secondary`, `outline`, `ghost`, `danger`
-Three sizes: `sm` (h-9), `md` (h-11), `lg` (h-12)
-Base: `inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-55`
-
-### LinkButton
-
-Router-aware anchor styled identically to Button. Accepts same `variant` and `size` props.
-
-### Card
-
-- Base: `bg-white rounded-card border border-line shadow-sm`
-- Interactive variant adds `transition hover:shadow-md hover:border-primary-200`
-- Sub-components: `CardHeader`, `CardTitle`, `CardBody`, `CardFooter`
+Variants: `primary`, `secondary`, `outline`, `ghost`, `danger`
+(danger = `bg-red-600` = `#ba1a1a`). Sizes: `sm` h-9, `md` h-11, `lg` h-12.
+Base: `rounded-xl font-semibold transition-all duration-150` + GSAP
+press-lift. `LinkButton` wraps the same styles in a router anchor. Purchase
+CTA label across the app: **"Buy Access"**.
 
 ### Badge
 
-Tones: `success` (green), `warning` (amber), `danger` (red), `info` (primary), `neutral` (slate)
-Format: `inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset`
+Default export (`import Badge` — not named). Mono uppercase base:
+`rounded-md px-2 py-0.5 font-mono text-xs font-semibold uppercase
+tracking-[-0.02em] ring-1 ring-inset`. Tones: `success`, `warning`, `danger`,
+`info` (primary), `neutral`. `EscrowBadge` renders the spec escrow pill:
+`bg-escrow text-on-escrow` (measured 9.93:1).
 
-Domain badges:
-- `EligibilityBadge`: `eligible` (success), `restricted` (warning), `ineligible` (danger), null (neutral "Pending review")
-- `AssetStatusBadge`: maps asset status to tone/label
-- `TransactionStatusBadge`: maps transaction journey statuses with contextual icons
-- `VerificationBadge`: maps verification status
+### ListingCard / AnimatedListingCard
 
-### ListingCard
+Composite card: cover (h-40, gradient + initials fallback), optional ESCROW
+pill overlay, category eyebrow (mono uppercase), title (line-clamp-2),
+description, metrics row, mono price, transfer detail line (seats / admin
+login / billing / API keys — one concrete transfer fact per card), verified
+seller badge, bookmark toggle (`aria-label` + `aria-hidden` icon).
+Hover: `border-primary-200` + `shadow-md`. Animated variant adds staggered
+entrance and `shadow-glow` on featured.
 
-Composite marketplace card used across home, marketplace, saved, and related rails.
-Structure:
-1. Cover image (h-40, gradient fallback with category initials)
-2. Eligibility badge (top-left)
-3. Optional bookmark (top-right)
-4. Category label (uppercase, tracking-wide)
-5. Title (line-clamp-2, group-hover:text-primary-700)
-6. Description (line-clamp-2, text-slate-600)
-7. Metrics row: revenue (TrendingUp + green), age, location
-8. Price (bold, large) + "Offers considered" when negotiable
-9. Verified seller badge (success) when applicable
+### Field
 
-Hover: border-primary-200 + shadow-md
-
-### SectionHeading
-
-Reusable section header with optional:
-- Eyebrow/kicker (text-xs font-semibold uppercase tracking-widest text-primary-500)
-- Title (text-2xl font-bold tracking-tight text-ink, sm:text-3xl)
-- Description (text-slate-600)
-- Trailing action
-
-### Metric
-
-Stat display used in asset detail:
-- Icon in h-7 w-7 rounded-md bg-primary-50 text-primary-700
-- Value: text-sm font-semibold text-ink tabular-nums
-- Label: text-xs text-muted
+Tonal input: `rounded-lg border-line bg-surface-sunken` (inputs sit on the
+ivory sunken tone, not white). Mobile `text-base` (16px) prevents iOS zoom;
+`sm:text-sm` on larger screens. Shared `FieldShell` renders label +
+`role="alert"` error + hint.
 
 ### States
 
-- `Spinner`: centered Loader2 + label
-- `SkeletonGrid`: listing-shaped pulse animation grid
-- `ErrorState`: red-50 card with TriangleAlert, title, message, retry button
-- `EmptyState`: dashed border card with icon, title, message, optional action
-- `NoListings`: marketplace-specific empty state with "Clear filters" + "List your asset"
+`Spinner`, `SkeletonGrid` (ivory pulse), `ErrorState` (`red-50` card),
+`EmptyState` (dashed `border-line`), `NoListings` ("Clear filters" +
+"List your asset").
 
 ### Pagination
 
-Page number buttons with ellipsis, prev/next, active state highlighted.
-
-### Form Controls
-
-Consistent `CONTROL` class: `w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-200`
-
-Checkbox: `h-4 w-4 rounded border-line text-primary focus:ring-primary-400`
-
-Select: same as CONTROL
+`aria-label`ed prev/next chevrons, `aria-current="page"` on the active
+number, `opacity-45` disabled.
 
 ## Layout Patterns
 
-### Page Container
+- Page container: `mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8`
+- Sections: `border-b border-line` with alternating `bg-white` /
+  `bg-slate-50` (= `#f4efe6`) backgrounds
+- Sticky sidebar / purchase panel: `lg:sticky lg:top-24 lg:self-start`
+- Grids: 1→2→3 and 1→2→3→4 listing grids, 4/8px gutters
 
-`mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8`
+## Voice
 
-### Section Dividers
+Direct, transparent, no hype. Sentence case for titles and buttons; uppercase
+mono for status badges. Purchase CTA is always **"Buy Access"** (the detail
+page's purchase submit button); "List your asset" for the seller CTA.
+Placeholders below AA are accepted (they are not content); all static text
+meets WCAG 2.1 AA.
 
-`border-b border-line` or `border-y border-line` with alternating `bg-white` / `bg-slate-50` backgrounds
+## Contrast (measured, WCAG 2.1)
 
-### Grid Systems
+| Pair | Ratio |
+|------|-------|
+| White on `#1e40af` (primary) | 8.72:1 |
+| White on `#002584` (primary-700) | 13.14:1 |
+| Ink `#151c27` on white / sunken | 16.84 / 14.94:1 |
+| Muted `#444653` on white / 100 / 50 | 9.20 / 8.16 / 7.61:1 |
+| `#6f6349` (500/600 step) on white / neutral-100 | 5.81 / 4.81:1 |
+| On-escrow `#003733` on `#99efe5` | 9.93:1 |
+| Success-700 on success-50 | 9.54:1 |
+| Amber-900 on amber-50 | 16.06:1 |
+| Accent-700 on accent-400 | 9.58:1 |
+| Danger on red-50 | 5.61:1 |
+| White on danger `#ba1a1a` | 6.46:1 |
 
-- 2-col mobile → 3-col tablet → 4-col desktop: `grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4`
-- 1-col → 2-col → 3-col: `grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3`
-- 2-col → 3-col → 5-col: `grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5`
-- Sidebar + main: `grid gap-8 lg:grid-cols-[16rem_minmax(0,1fr)]` with `lg:sticky lg:top-24 lg:self-start` sidebar
-
-### Sticky Elements
-
-- Marketplace filters: `lg:sticky lg:top-24 lg:self-start`
-- Asset detail purchase panel: `lg:sticky lg:top-24 lg:self-start`
-
-## Visual World Rationale
-
-**Trust-oriented deep slate-indigo primary** communicates security, professionalism, and stability—essential for high-value digital asset transactions. The restrained palette (primary + neutral + semantic states) avoids distraction and keeps focus on listings and data.
-
-**Inter font** provides excellent readability at all sizes, professional neutrality, and broad language support for an international marketplace.
-
-**Card-based listings with consistent hover elevation** create a familiar, scannable marketplace rhythm. The h-40 cover image provides visual identification without overwhelming the data.
-
-**Sticky filter sidebar and purchase panel** keep critical actions accessible during scroll, respecting the Operate mode of dashboard and detail pages.
-
-**Verified badges (ShieldCheck, green tones) throughout** reinforce the core trust proposition at every decision point.
-
-## Contrast Notes (Known Issues)
-
-Detector findings reveal several contrast gaps requiring fixes:
-
-1. **Hero search placeholder** (`text-slate-400` on white): 2.6:1 → needs ≥4.5:1
-2. **Category card kickers** (text-primary-500 on white): 4.47:1 → needs ≥4.5:1
-3. **ListingCard gradient overlay text** (text-primary-300 on gradient): 1.8:1 → needs ≥3:1 for large text
-4. **ListingCard metric labels** (text-success on white): 3.3:1 → needs ≥4.5:1
-5. **Footer links** (white on white): 1.0:1 → critical failure
-6. **Marketplace filter placeholder** (text-slate-500 on white): 3.4:1 → needs ≥4.5:1
-7. **Admin dashboard border text** (text-slate-500 on white): 2.6:1 → needs ≥4.5:1
-
-## Anti-Patterns to Remove
-
-1. **Kicker/eyebrow above heading** (banned): Used in 6 locations (SectionHeading eyebrow prop)
-2. **Icon tile stacked above heading** (slop): 4 occurrences in TrustPillars
-3. **Straggler words** (advisory): Multiple paragraph endings with single words
-
-## Motion
-
-- Page transitions: `scroll-behavior: smooth` on html
-- Card hover: `transition` on border/shadow (default 150ms)
-- Button/LinkButton: `transition-colors`
-- Skeleton: `animate-pulse`
-- Accordion chevron: `transition-transform rotate-180`
-- Reduced motion respected via `@media (prefers-reduced-motion: reduce)`
-
-## Icon System
-
-Lucide React icons throughout, consistently sized:
-- Inline with text: `h-4 w-4` or `h-3.5 w-3.5`
-- In badge/icon containers: `h-3.5 w-3.5` to `h-4.5 w-4.5`
-- Feature icons: 36x36px container (h-9 w-9) with h-4.5 w-4.5 icon
-
-## Image Treatment
-
-- Listing covers: object-cover, h-40, lazy-loaded
-- Gradient fallback: `bg-gradient-to-br from-primary-50 to-slate-100` with category initials
-- Hero image: none (uses typography + search)
+Known accepted sub-AA cases: `red-500` `#d65454` on `red-50` = 3.47:1 —
+used only for the decorative "Saved" heart **icon fill** (its label uses
+`text-ink`); `neutral-400` in the dark footer (white hover context). All
+body/secondary text passes 4.5:1 on every light surface.
 
 ## Accessibility
 
-- Semantic HTML (nav, header, main, section, aside, article)
-- ARIA labels on icon-only buttons
-- Focus-visible outlines on all interactive elements
-- `sr-only` labels for form inputs without visible labels
-- `tabular-nums` on monetary values
-- `text-wrap: balance` on headings
-- `prefers-reduced-motion` media query disables animations
+- Semantic landmarks (nav, header, main, section, aside, article)
+- `aria-label` on all icon-only buttons (bookmark, notifications, mobile
+  menu, pagination); decorative icons `aria-hidden`
+- `focus-visible` outlines on interactive elements
+- `tabular-nums` on prices/counts
+- `prefers-reduced-motion` gate: all CSS animations/transitions collapse to
+  0.01ms; GSAP checks the media query before animating
 
-## Dark Mode
+## Icon System
 
-Not implemented. Light-only design per current token set.
+Lucide React throughout: `h-4 w-4` inline with text, `h-5 w-5` in 40px
+controls. Filled state via `fill-current` + color token.
 
-## Responsive Breakpoints
+## Motion
 
-- Mobile: `< 640px` (default)
-- Tablet: `sm:` `≥ 640px`
-- Desktop: `lg:` `≥ 1024px`
-- Wide: `xl:` `≥ 1280px`
+Crisp and understated (spec). Animate `transform`/`opacity` only. Skeletons
+use `animate-pulse`; page scroll is Lenis-smoothed (not CSS). Reduced motion
+fully honored.
 
-## Reference Image
+## Known Debt
 
-`public/hero.png` (if present) or first viewport of deployed home page at 1440x900.
+- ~24 `transition-all` utilities (motion audit; narrow when components are
+  next touched)
+- `red-500` on `red-50` is AA-large-only — acceptable for icon fills, not
+  text
+- Dark mode + brand-mark emblem: deferred per spec (light-only ship)

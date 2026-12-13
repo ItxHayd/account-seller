@@ -4,7 +4,7 @@ import Button from "../components/ui/Button";
 import { getBrandName } from "../lib/brand";
 
 const INPUT_CLASS =
-  "w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink " +
+  "w-full rounded-lg border border-line bg-white px-3 py-2.5 text-base sm:text-sm text-ink " +
   "placeholder:text-slate-500 focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-200";
 
 /**

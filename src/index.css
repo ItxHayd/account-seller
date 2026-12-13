@@ -54,11 +54,11 @@
      900 = on-surface. */
   --color-neutral-50: #f4efe6;
   --color-neutral-100: #efe7d9;
-  --color-neutral-200: #e7dec9;
+  --color-neutral-200: #dfd7c8; /* collapsed with 300/line; single border tone */
   --color-neutral-300: #dfd7c8; /* border-light */
   --color-neutral-400: #c6b99f;
-  --color-neutral-500: #a3937a;
-  --color-neutral-600: #7a6c55;
+  --color-neutral-500: #6f6349; /* AA text on ivory surfaces (collapsed with 600) */
+  --color-neutral-600: #6f6349; /* = 500; 4.81:1 worst case (neutral-100) */
   --color-neutral-700: #444653; /* text-secondary */
   --color-neutral-800: #2e3541; /* border-dark */
   --color-neutral-900: #151c27; /* on-surface */
@@ -69,11 +69,11 @@
   --color-white: #fffdf9; /* card surface */
   --color-slate-50: #f4efe6;
   --color-slate-100: #efe7d9;
-  --color-slate-200: #e7dec9;
+  --color-slate-200: #dfd7c8; /* = neutral-200/line; single border tone */
   --color-slate-300: #dfd7c8;
   --color-slate-400: #c6b99f;
-  --color-slate-500: #a3937a;
-  --color-slate-600: #7a6c55;
+  --color-slate-500: #6f6349; /* = neutral-500; AA body/secondary text */
+  --color-slate-600: #6f6349; /* = 500; AA on all ivory surfaces */
   --color-slate-700: #444653;
   --color-slate-800: #2e3541;
   --color-slate-900: #151c27;

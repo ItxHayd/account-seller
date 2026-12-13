@@ -219,7 +219,7 @@ export default function MarketplacePage() {
                       }}
                       onBlur={() => update({ q: searchTerm.trim() })}
                       placeholder="Revenue, niche, tech stack…"
-                      className="w-full h-11 rounded-xl border border-neutral-200 bg-white px-4 pr-10 py-2.5 text-sm text-ink placeholder:text-neutral-400 focus:border-primary-400 focus:outline-none focus:ring-4 focus:ring-primary-100 transition-all"
+                      className="w-full h-11 rounded-xl border border-neutral-200 bg-white px-4 pr-10 py-2.5 text-base sm:text-sm text-ink placeholder:text-neutral-400 focus:border-primary-400 focus:outline-none focus:ring-4 focus:ring-primary-100 transition-all"
                     />
                     <button
                       type="button"
