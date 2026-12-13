@@ -7,6 +7,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { prefersReducedMotion, safeAnimate } from "../../lib/animations";
 import { AnimatedCounter } from "./AnimatedCounter";
+import { EscrowBadge } from "./Badge";
 
 interface AnimatedCardProps {
   children: ReactNode;
@@ -110,7 +111,7 @@ export function AnimatedCard({
           break;
         case "glow":
           hoverTl.to(card, {
-            boxShadow: "0 0 0 1px rgba(99,102,241,0.2), 0 20px 40px -10px rgba(99,102,241,0.15)",
+            boxShadow: "0 0 0 1px rgba(30,64,175,0.2), 0 20px 40px -10px rgba(30,64,175,0.15)",
             duration: 0.3,
             ease: "power2.out",
           });
@@ -229,7 +230,7 @@ export function AnimatedListingCard({
         {/* Verified badge on image */}
         {verified && (
           <div className="absolute top-3 left-3">
-            <span className="inline-flex items-center gap-1 px-2 py-1 bg-white/90 backdrop-blur rounded-full text-xs font-medium text-success shadow-sm ring-1 ring-white">
+            <span className="inline-flex items-center gap-1 px-2 py-1 bg-white/90 backdrop-blur rounded-full font-mono text-xs font-semibold uppercase tracking-[-0.02em] text-success shadow-sm ring-1 ring-white">
               <svg className="h-3 w-3" fill="currentColor" viewBox="0 0 20 20" aria-hidden>
                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
               </svg>
@@ -241,7 +242,7 @@ export function AnimatedListingCard({
         {/* Negotiable badge */}
         {negotiable && (
           <div className="absolute top-3 right-3">
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-amber-50 rounded-full text-xs font-semibold text-amber-900 shadow-sm ring-1 ring-amber-200/80">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-amber-50 rounded-full font-mono text-xs font-semibold uppercase tracking-[-0.02em] text-amber-900 shadow-sm ring-1 ring-amber-200/80">
               Offers welcome
             </span>
           </div>
@@ -297,22 +298,21 @@ export function AnimatedListingCard({
           )}
         </dl>
 
-        {/* Price */}
-        <div className="mt-auto pt-5 flex items-end justify-between gap-4">
-          <div>
-            <p className="text-2xl font-display font-bold text-ink tabular-nums">
-              ${price.toLocaleString()}
-            </p>
-            {negotiable && (
-              <p className="text-xs text-neutral-500 mt-0.5">Offers considered</p>
-            )}
-          </div>
+        {/* Transfer detail — every card surfaces a concrete escrow/transfer signal */}
+        <div className="mt-4 flex flex-wrap items-center gap-1.5">
+          <EscrowBadge />
+        </div>
+
+        <div className="mt-auto pt-4 flex items-end justify-between gap-4">
+          <p className="font-mono text-base font-semibold text-ink tabular-nums">
+            ${price.toLocaleString()}
+          </p>
           {verified && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-success-50 text-success-700 rounded-full text-sm font-medium ring-1 ring-success-200">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-success-50 px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-[-0.02em] text-success-700 ring-1 ring-success-200">
               <svg className="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden>
                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
               </svg>
-              Verified Seller
+              Verified seller
             </span>
           )}
         </div>

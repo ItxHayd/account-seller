@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Bookmark, TrendingUp, MapPin } from "lucide-react";
 import type { Asset } from "../../types";
 import { formatMoney } from "../../utils/format";
-import { EligibilityBadge, VerificationBadge } from "./Badge";
+import Badge, { EligibilityBadge, VerificationBadge, EscrowBadge } from "./Badge";
 
 type ListingCardProps = {
   asset: Asset;
@@ -96,9 +96,14 @@ export default function ListingCard({ asset, saved, onToggleSave }: ListingCardP
             )}
           </dl>
 
-          <div className="mt-auto flex items-end justify-between gap-3 pt-5">
+          <div className="mt-4 flex flex-wrap items-center gap-1.5">
+            <EscrowBadge />
+            {asset.transferable && <Badge tone="neutral">Transferable</Badge>}
+          </div>
+
+          <div className="mt-auto flex items-end justify-between gap-3 pt-4">
             <div>
-              <p className="text-lg font-bold text-ink">
+              <p className="font-mono text-base font-semibold text-ink tabular-nums">
                 {formatMoney(asset.askingPrice, asset.currency)}
               </p>
               {asset.priceNegotiable && (

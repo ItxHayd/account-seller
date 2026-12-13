@@ -355,7 +355,7 @@ function PurchaseActions({ assetId }: { assetId: string }) {
       </div>
       <Button className="w-full" loading={status === "submitting"} onClick={submit}>
         <ShieldCheck className="h-4 w-4" aria-hidden />
-        Request to purchase
+        Buy Access
       </Button>
       {status === "error" && <p className="text-sm text-danger">{message}</p>}
     </div>

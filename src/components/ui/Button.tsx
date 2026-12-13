@@ -11,7 +11,7 @@ type Size = "sm" | "md" | "lg";
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    "bg-primary text-primary-foreground hover:bg-primary-900 active:bg-primary-950 focus-visible:outline-primary focus-visible:outline-2 focus-visible:outline-offset-2",
+    "bg-primary text-primary-foreground hover:bg-primary-700 active:bg-primary-800 focus-visible:outline-primary focus-visible:outline-2 focus-visible:outline-offset-2",
   secondary:
     "bg-primary-50 text-primary-700 hover:bg-primary-100 active:bg-primary-200 focus-visible:outline-primary-500 focus-visible:outline-2 focus-visible:outline-offset-2",
   outline:
@@ -62,12 +62,12 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
       gsap.to(button, {
         scale: 1.02,
         boxShadow: variant === "primary" 
-          ? "0 8px 25px -5px rgba(99, 102, 241, 0.4), 0 4px 10px -2px rgba(99, 102, 241, 0.2)"
+          ? "0 8px 25px -5px rgba(30, 64, 175, 0.4), 0 4px 10px -2px rgba(30, 64, 175, 0.2)"
           : variant === "secondary"
-          ? "0 4px 14px -2px rgba(99, 102, 241, 0.3)"
+          ? "0 4px 14px -2px rgba(30, 64, 175, 0.3)"
           : variant === "outline"
-          ? "0 4px 14px -2px rgba(0, 0, 0, 0.08)"
-          : "0 4px 14px -2px rgba(0, 0, 0, 0.1)",
+          ? "0 4px 14px -2px rgba(21, 28, 39, 0.08)"
+          : "0 4px 14px -2px rgba(21, 28, 39, 0.1)",
         duration: 0.2,
         ease: "power2.out",
       });
@@ -151,12 +151,12 @@ export function LinkButton({ to, variant = "primary", size = "md", className = "
       gsap.to(link, {
         scale: 1.02,
         boxShadow: variant === "primary" 
-          ? "0 8px 25px -5px rgba(99, 102, 241, 0.4), 0 4px 10px -2px rgba(99, 102, 241, 0.2)"
+          ? "0 8px 25px -5px rgba(30, 64, 175, 0.4), 0 4px 10px -2px rgba(30, 64, 175, 0.2)"
           : variant === "secondary"
-          ? "0 4px 14px -2px rgba(99, 102, 241, 0.3)"
+          ? "0 4px 14px -2px rgba(30, 64, 175, 0.3)"
           : variant === "outline"
-          ? "0 4px 14px -2px rgba(0, 0, 0, 0.08)"
-          : "0 4px 14px -2px rgba(0, 0, 0, 0.1)",
+          ? "0 4px 14px -2px rgba(21, 28, 39, 0.08)"
+          : "0 4px 14px -2px rgba(21, 28, 39, 0.1)",
         duration: 0.2,
         ease: "power2.out",
       });

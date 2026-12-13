@@ -278,6 +278,17 @@ function Hero() {
           </div>
         </div>
 
+        <div className="mt-6 flex items-center gap-3">
+          <LinkButton
+            to="/marketplace"
+            variant="primary"
+            size="lg"
+            className="bg-primary text-primary-foreground px-8 py-3 font-semibold transition-colors hover:bg-primary-700"
+          >
+            Buy Access
+          </LinkButton>
+        </div>
+
         {/* Visual element - stats preview */}
         <div className="relative hidden lg:block">
           <div className="relative aspect-square max-w-md mx-auto" style={{ maxWidth: "420px" }}>

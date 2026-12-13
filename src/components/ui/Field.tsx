@@ -1,9 +1,9 @@
 import { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 
 const CONTROL =
-  "w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 " +
+  "w-full rounded-lg border border-line bg-surface-sunken px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 " +
   "transition focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-200 " +
-  "disabled:cursor-not-allowed disabled:bg-slate-50";
+  "disabled:cursor-not-allowed disabled:bg-white";
 
 type FieldShellProps = {
   label: string;

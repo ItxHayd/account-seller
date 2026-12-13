@@ -25,10 +25,22 @@ export default function Badge({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${TONES[tone]} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 font-mono text-xs font-semibold uppercase tracking-[-0.02em] ring-1 ring-inset ${TONES[tone]} ${className}`}
     >
       {icon}
       {children}
+    </span>
+  );
+}
+
+/** Escrow trust signal — teal pill surfaced on every public listing card. */
+export function EscrowBadge({ className = "" }: { className?: string }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-md bg-escrow px-2 py-0.5 font-mono text-xs font-semibold uppercase tracking-[-0.02em] text-on-escrow ring-1 ring-inset ring-on-escrow/10 ${className}`}
+    >
+      <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
+      Escrow protected
     </span>
   );
 }
