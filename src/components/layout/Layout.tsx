@@ -8,7 +8,6 @@ import { getBrandName } from "../../lib/brand";
 import { useAuth } from "../../context/auth-context";
 import { api } from "../../utils/api";
 import { formatRelativeTime } from "../../utils/format";
-import { LinkButton } from "../ui/Button";
 import Badge from "../ui/Badge";
 import { gsap } from "gsap";
 import { useLenis } from "../../lib/lenis";
@@ -140,7 +139,7 @@ export default function Layout({ children }: { children?: ReactNode }) {
                       `relative rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200 ${
                         isActive
                           ? "text-primary-700 bg-primary-50"
-                          : "text-neutral-600 hover:text-ink hover:bg-neutral-100"
+                          : "text-neutral-900 hover:text-primary-700 hover:bg-neutral-100"
                       }`
                     }
                   >
@@ -160,22 +159,30 @@ export default function Layout({ children }: { children?: ReactNode }) {
             <div className="flex items-center gap-2 shrink-0">
               {!isAuthenticated ? (
                 <>
-                  <Link
-                    to="/auth/login"
-                    className="hidden sm:inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-neutral-600 hover:text-ink hover:bg-neutral-100 transition-all"
+                  <a
+                    href="/auth/login"
+                    onClick={(e) => { e.preventDefault(); navigate("/auth/login"); }}
+                    style={{ color: "#151c27" }}
+                    className="hidden sm:inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium hover:text-primary-700 hover:bg-neutral-100 transition-all"
                   >
                     Sign in
-                  </Link>
-                  <LinkButton to="/auth/register" size="md" className="hidden sm:inline-flex">
+                  </a>
+                  <a
+                    href="/auth/register"
+                    onClick={(e) => { e.preventDefault(); navigate("/auth/register"); }}
+                    style={{ color: "#ffffff" }}
+                    className="hidden sm:inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium bg-primary hover:bg-primary-700 transition-all"
+                  >
                     Create account
-                  </LinkButton>
+                  </a>
                 </>
               ) : (
                 <>
                   {user?.role === "admin" && (
                     <Link
                       to="/admin"
-                      className="hidden sm:inline-flex items-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-medium text-primary-700 hover:bg-primary-50 transition-all"
+                      style={{ color: "#151c27" }}
+                      className="hidden sm:inline-flex items-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-medium hover:bg-primary-50 transition-all"
                     >
                       <LayoutDashboard className="h-4 w-4" aria-hidden />
                       Admin
@@ -188,6 +195,7 @@ export default function Layout({ children }: { children?: ReactNode }) {
                       type="button"
                       onClick={() => setNotificationsOpen((open) => !open)}
                       aria-expanded={notificationsOpen}
+                      aria-haspopup="true"
                       aria-label={`Notifications${unread.length ? `, ${unread.length} unread` : ""}`}
                       className="relative grid h-10 w-10 place-items-center rounded-lg text-neutral-600 hover:bg-neutral-100 hover:text-ink transition-all"
                     >
@@ -203,7 +211,7 @@ export default function Layout({ children }: { children?: ReactNode }) {
                           <h2 className="text-sm font-semibold text-ink">Notifications</h2>
                           {unread.length > 0 && <Badge tone="danger">{unread.length} new</Badge>}
                         </div>
-                        <ul className="max-h-80 overflow-y-auto divide-y divide-neutral-200">
+                        <ul className="max-h-80 overflow-y-auto divide-y divide-neutral-200 overscroll-contain">
                           {(notificationData?.notifications ?? []).slice(0, 6).map((item) => (
                             <li key={item.id}>
                               <Link

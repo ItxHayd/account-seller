@@ -219,7 +219,7 @@ function Hero() {
             Every listing reviewed before it goes live
           </span>
 
-          <h1 className="hero-title mt-6 font-display font-bold text-ink tracking-tight text-4xl sm:text-5xl lg:text-6xl leading-[1.02]">
+          <h1 className="hero-title mt-6 font-display font-bold text-ink tracking-[-0.02em] text-[32px] leading-[38px] sm:text-[44px] sm:leading-[50px]">
             <span className="line block">Buy and sell digital assets</span>
             <span className="line block text-primary-700">without the guesswork</span>
           </h1>
@@ -278,16 +278,7 @@ function Hero() {
           </div>
         </div>
 
-        <div className="mt-6 flex items-center gap-3">
-          <LinkButton
-            to="/marketplace"
-            variant="primary"
-            size="lg"
-            className="bg-primary text-primary-foreground px-8 py-3 font-semibold transition-colors hover:bg-primary-700"
-          >
-            Buy Access
-          </LinkButton>
-        </div>
+
 
         {/* Visual element - stats preview */}
         <div className="relative hidden lg:block">
@@ -359,7 +350,7 @@ function LiveStats() {
       value: sellers, 
       suffix: "+",
       icon: <Users className="h-5 w-5" />,
-      description: "Verified &amp; transacting"
+      description: "Verified and transacting"
     },
     { 
       label: "Median asking price", 
@@ -372,7 +363,7 @@ function LiveStats() {
       label: "Asset categories", 
       value: categories?.categories.length ?? 0,
       icon: <Zap className="h-5 w-5" />,
-      description: "Curated &amp; vetted"
+      description: "Curated and vetted"
     },
   ];
 
@@ -399,8 +390,9 @@ function LiveStats() {
 
   return (
     <section className="stats-section bg-neutral-50 border-y border-neutral-200 section">
+      <h1>Assetora Stats</h1>
       <div className="container">
-        <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
+        <div className="grid grid-cols-1 sm:grid-cols-4 gap-6">
           {stats.map((stat, i) => (
             <AnimatedStatTile
               key={stat.label}

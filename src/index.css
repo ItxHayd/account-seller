@@ -679,6 +679,38 @@
   }
 }
 
+/* Stat tile contrast enforcement */
+.stat-tile {
+  background-color: #fffdf9 !important;
+}
+.stat-tile .text-neutral-900 {
+  color: #151c27 !important;
+}
+.stat-tile .text-neutral-800 {
+  color: #2e3541 !important;
+}
+.stat-tile .counter-value {
+  color: #151c27 !important;
+}
+
+/* Create account button */
+.create-account-btn {
+  color: #ffffff !important;
+  background-color: #1e40af !important;
+  border-radius: 0.5rem !important;
+  padding: 0.625rem 1rem !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+}
+.create-account-btn:hover {
+  opacity: 0.9 !important;
+  background-color: #1e40af !important;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,

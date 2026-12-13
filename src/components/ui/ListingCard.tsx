@@ -46,6 +46,7 @@ export default function ListingCard({ asset, saved, onToggleSave }: ListingCardP
             <button
               type="button"
               aria-label={saved ? "Remove from saved listings" : "Save listing"}
+              aria-pressed={saved}
               onClick={(event) => {
                 event.preventDefault();
                 event.stopPropagation();

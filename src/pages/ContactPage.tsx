@@ -17,7 +17,7 @@ export default function ContactPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="max-w-2xl">
-        <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">Contact us</h1>
+        <h1 className="text-[28px] font-bold tracking-[-0.02em] text-ink sm:text-[32px] leading-[34px]">Contact us</h1>
         <p className="mt-4 text-lg leading-relaxed text-slate-600 text-wrap-pretty">
           Have questions about buying or selling an asset, or need help with a
           transaction? Reach the support team on any part of the marketplace.

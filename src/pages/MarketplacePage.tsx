@@ -156,7 +156,7 @@ export default function MarketplacePage() {
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
                 Every listing reviewed before it goes live
               </span>
-              <h1 className="mt-4 font-display font-bold text-ink tracking-tight text-3xl sm:text-4xl lg:text-5xl">
+              <h1 className="mt-4 font-display font-bold text-ink tracking-[-0.02em] text-[28px] leading-[34px] sm:text-[32px] sm:leading-[38px]">
                 {activeCategory ? activeCategory.name : "Marketplace"}
               </h1>
               <p className="mt-3 text-lg text-neutral-600 max-w-xl">

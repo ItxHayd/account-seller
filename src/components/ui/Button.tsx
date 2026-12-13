@@ -27,7 +27,7 @@ const SIZES: Record<Size, string> = {
 };
 
 const BASE =
-  "inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-150 " +
+  "inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-150 cursor-pointer " +
   "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:transform-none " +
   "focus-visible:outline-none";
 
@@ -36,6 +36,7 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   size?: Size;
   loading?: boolean;
   children?: ReactNode;
+  ariaLabel?: string;
 };
 
 /**
@@ -43,7 +44,7 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
  * when navigation is needed so the router keeps handling history.
  */
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { variant = "primary", size = "md", loading = false, disabled, className = "", children, ...props },
+  { variant = "primary", size = "md", loading = false, disabled, className = "", children, ariaLabel, ...props },
   ref,
 ) {
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -116,6 +117,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
       ref={combinedRef}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
+      aria-label={!children ? (ariaLabel || (typeof props["aria-label"] === "string" ? props["aria-label"] : undefined)) : undefined}
       className={`${BASE} ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
       {...props}
     >

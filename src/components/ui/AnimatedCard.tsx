@@ -150,8 +150,20 @@ export function AnimatedCard({
   return (
     <div
       ref={cardRef}
+      role={interactive || onClick ? "button" : undefined}
+      tabIndex={interactive || onClick ? 0 : undefined}
       className={`relative bg-white rounded-xl border border-neutral-200 shadow-sm transition-shadow duration-300 ${interactive ? "cursor-pointer" : ""} ${onClick ? "cursor-pointer" : ""} ${className}`}
       onClick={onClick}
+      onKeyDown={
+        interactive || onClick
+          ? (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onClick?.();
+              }
+            }
+          : undefined
+      }
       style={{ willChange: scrollTrigger ? "transform, opacity" : "auto" }}
     >
       {children}
@@ -462,23 +474,23 @@ export function AnimatedStatTile({
     <div style={{ animationDelay: `${delay * 1000}ms` }} className={`group relative p-6 bg-white rounded-xl border border-neutral-200 transition-all duration-300 hover:border-primary-300 hover:shadow-lg ${className}`}>
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium text-neutral-600">{label}</p>
-          <div className="mt-2 flex items-baseline gap-2">
+          <p className="text-sm font-medium text-neutral-900">{label}</p>
+          <div className="mt-2 flex items-baseline gap-2 flex-wrap">
             <AnimatedCounter
               value={value}
               decimals={decimals}
               prefix={prefix}
               suffix={suffix}
-              className="text-3xl font-display font-bold text-ink"
+              className="text-2xl sm:text-3xl font-mono font-bold text-neutral-900"
             />
             {trend && (
-              <span className={`inline-flex items-center gap-1 text-sm font-medium ${trend.positive !== false ? "text-success" : "text-danger"}`}>
+              <span className={`inline-flex items-center gap-1 text-xs sm:text-sm font-medium ${trend.positive !== false ? "text-success" : "text-danger"}`}>
                 {trend.positive !== false ? "▲" : "▼"} {trend.value}{trend.label}
               </span>
             )}
           </div>
           {description && (
-            <p className="mt-1.5 text-xs text-neutral-600">{description}</p>
+            <p className="mt-1.5 text-xs text-neutral-800 leading-tight">{description}</p>
           )}
         </div>
         {icon && (

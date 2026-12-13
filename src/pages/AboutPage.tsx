@@ -20,7 +20,7 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="max-w-2xl">
-        <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">About {getBrandName()}</h1>
+        <h1 className="text-[28px] font-bold tracking-[-0.02em] text-ink sm:text-[32px] leading-[34px]">About {getBrandName()}</h1>
         <p className="mt-4 text-lg leading-relaxed text-slate-600 text-wrap-pretty">
           {getBrandName()} is a global marketplace for legitimate, transferable digital assets.
           We operate as an intermediary, managing each transaction from listing through

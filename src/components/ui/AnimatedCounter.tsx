@@ -18,6 +18,8 @@ interface AnimatedCounterProps {
   duration?: number;
   /** Additional className */
   className?: string;
+  /** Inline styles */
+  style?: React.CSSProperties;
   /** Whether to animate on scroll into view */
   triggerOnce?: boolean;
   /** Custom formatter function */
@@ -35,6 +37,7 @@ export function AnimatedCounter({
   suffix = "",
   duration = 1.5,
   className = "",
+  style,
   triggerOnce = true,
   formatter,
 }: AnimatedCounterProps) {
@@ -86,18 +89,20 @@ export function AnimatedCounter({
     };
   }, [value, decimals, prefix, suffix, duration, triggerOnce, formatter, hasAnimated]);
 
-  // Initial display
+  // Sync display value to the target value. The GSAP animation below directly
+  // mutates element.textContent via onUpdate during the scroll-triggered count-up,
+  // but we must keep React state in sync so the correct number shows if the
+  // animation never fires (e.g. element already in viewport on mount).
   useEffect(() => {
-    if (prefersReducedMotion() || hasAnimated) {
-      const formatted = formatter ? formatter(value) : value.toFixed(decimals);
-      setDisplayValue(Number(formatted));
-    }
-  }, [value, decimals, formatter, hasAnimated]);
+    const formatted = formatter ? formatter(value) : value.toFixed(decimals);
+    setDisplayValue(Number(formatted));
+  }, [value, decimals, formatter]);
 
   return (
     <span
       ref={elementRef}
       className={`counter-value font-display font-bold tabular-nums ${className}`}
+      style={style}
       aria-live="polite"
     >
       {prefix}{displayValue.toFixed(decimals)}{suffix}

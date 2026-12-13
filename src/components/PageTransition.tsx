@@ -96,7 +96,7 @@ export function PageTransition() {
       style={{
         transform: transitionDirection === "enter" ? "translateY(-100%)" : "translateY(0)",
       }}
-      aria-hidden="true"
+      hidden={!isTransitioning}
     />
   );
 }
