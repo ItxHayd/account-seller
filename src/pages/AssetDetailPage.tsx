@@ -325,6 +325,100 @@ export default function AssetDetailPage() {
         </div>
 
         <RelatedAssets slug={slug} categoryId={asset.categoryId} />
+
+        {/* Due Diligence & Technical Handover Guide */}
+        <section className="mt-20 border-t border-line pt-16">
+          <div className="grid gap-12 lg:grid-cols-3">
+            <div className="lg:col-span-2">
+              <h2 className="text-2xl font-bold tracking-tight text-ink mb-6">
+                Due Diligence & Technical Handover
+              </h2>
+              <div className="space-y-8">
+                <div className="grid gap-6 sm:grid-cols-2">
+                  <div className="space-y-3">
+                    <h3 className="text-lg font-semibold text-ink flex items-center gap-2">
+                      <ShieldCheck className="h-5 w-5 text-primary-600" />
+                      Verification Check
+                    </h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      Our team has reviewed the initial evidence for this {asset.category?.name.toLowerCase() ?? "asset"}. 
+                      As part of the purchase process, you will receive access to the full due diligence pack, 
+                      including verified revenue records and ownership authority documentation.
+                    </p>
+                  </div>
+                  <div className="space-y-3">
+                    <h3 className="text-lg font-semibold text-ink flex items-center gap-2">
+                      <TrendingUp className="h-5 w-5 text-primary-600" />
+                      Growth Potential
+                    </h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      This listing in the <span className="font-medium text-ink">{asset.category?.name ?? "Marketplace"}</span> category 
+                      has been identified as having verified organic growth. During the enquiry stage, 
+                      you can request detailed traffic breakdowns and operational cost summaries.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200">
+                  <h3 className="font-bold text-ink mb-4">Recommended Due Diligence Checklist</h3>
+                  <ul className="grid gap-3 sm:grid-cols-2 text-sm text-slate-700">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-success" />
+                      Verify 12-month trailing revenue
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-success" />
+                      Inspect organic search profiles
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-success" />
+                      Review server and operational costs
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-success" />
+                      Confirm IP and trademark status
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-success" />
+                      Validate customer churn/retention
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-success" />
+                      Audit technical debt and dependencies
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-primary-900 text-white rounded-3xl p-8 shadow-xl relative overflow-hidden self-start">
+              <div className="relative z-10">
+                <h3 className="text-xl font-bold mb-4">Why buy {asset.title} on Assetora?</h3>
+                <div className="space-y-6 text-sm text-primary-100">
+                  <p>
+                    Buying a {asset.category?.name.toLowerCase() ?? "digital asset"} is a major commitment. 
+                    Assetora ensures your investment is protected by a professional escrow and handover record.
+                  </p>
+                  <ul className="space-y-4">
+                    <li className="flex items-start gap-3">
+                      <ShieldCheck className="h-5 w-5 text-primary-400 mt-0.5 shrink-0" />
+                      <span>Funds are only released after you confirm full control of the assets.</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MessageSquare className="h-5 w-5 text-primary-400 mt-0.5 shrink-0" />
+                      <span>Documented messaging trail for all technical handover agreements.</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <CheckCircle className="h-5 w-5 text-primary-400 mt-0.5 shrink-0" />
+                      <span>Standardized legal transfer documents provided by the platform.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-64 h-64 bg-primary-800 rounded-full blur-3xl opacity-50" />
+            </div>
+          </div>
+        </section>
       </div>
     </div>
     </PageSEO>

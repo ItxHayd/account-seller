@@ -426,6 +426,71 @@ export default function MarketplacePage() {
                     }}
                   />
                 </div>
+                
+                {/* SEO-focused Marketplace Guide */}
+                <div className="mt-20 border-t border-neutral-200 pt-16">
+                  <div className="max-w-4xl mx-auto text-center mb-12">
+                    <h2 className="text-3xl font-display font-bold text-ink tracking-tight mb-4">
+                      {activeCategory 
+                        ? `Buying ${activeCategory.name} assets on Assetora`
+                        : "Your guide to buying digital assets"}
+                    </h2>
+                    <p className="text-lg text-neutral-600">
+                      Assetora is the leading platform for verified {activeCategory ? activeCategory.name.toLowerCase() : "digital"} business transfers. 
+                      Every listing goes through our proprietary review process to ensure safety and transparency.
+                    </p>
+                  </div>
+                  
+                  <div className="grid gap-8 sm:grid-cols-3">
+                    <div className="bg-white p-6 rounded-2xl border border-neutral-200 shadow-sm">
+                      <h3 className="font-bold text-ink mb-3">Verification Process</h3>
+                      <p className="text-sm text-neutral-600 leading-relaxed">
+                        We verify ownership, revenue claims, and traffic data for all {activeCategory ? activeCategory.name.toLowerCase() : "featured"} listings. 
+                        Look for the "Verified" badge to find assets that have cleared our full due diligence pack.
+                      </p>
+                    </div>
+                    <div className="bg-white p-6 rounded-2xl border border-neutral-200 shadow-sm">
+                      <h3 className="font-bold text-ink mb-3">Secure Handover</h3>
+                      <p className="text-sm text-neutral-600 leading-relaxed">
+                        Assetora manages the transfer process through documented stages. Payments are held in secure 
+                        escrow until you confirm receipt and control of the {activeCategory ? activeCategory.name.toLowerCase() : "purchased asset"}.
+                      </p>
+                    </div>
+                    <div className="bg-white p-6 rounded-2xl border border-neutral-200 shadow-sm">
+                      <h3 className="font-bold text-ink mb-3">Buyer Protection</h3>
+                      <p className="text-sm text-neutral-600 leading-relaxed">
+                        Every transaction on Assetora is covered by our dispute resolution policy. If an asset 
+                        doesn't match its description during the handover, our admin team steps in to resolve the claim.
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div className="mt-12 bg-primary-50 rounded-2xl p-8 border border-primary-100">
+                    <h3 className="text-xl font-bold text-primary-900 mb-4 text-center">
+                      Topical Authority in {activeCategory ? activeCategory.name : "Digital Assets"}
+                    </h3>
+                    <div className="grid gap-6 sm:grid-cols-2 text-sm text-neutral-700">
+                      <div className="space-y-3">
+                        <p className="font-medium text-primary-800">What to look for in {activeCategory ? activeCategory.name.toLowerCase() : "a digital asset"}:</p>
+                        <ul className="list-disc pl-5 space-y-1">
+                          <li>Documented revenue history (last 12 months)</li>
+                          <li>Verified traffic sources and organic growth</li>
+                          <li>Clean operational records and low technical debt</li>
+                          <li>Scalable infrastructure and handover documentation</li>
+                        </ul>
+                      </div>
+                      <div className="space-y-3">
+                        <p className="font-medium text-primary-800">Why buy on a verified marketplace?</p>
+                        <ul className="list-disc pl-5 space-y-1">
+                          <li>Reduced risk of fraudulent ownership claims</li>
+                          <li>Standardized asset transfer agreements</li>
+                          <li>Professional mediation during technical handover</li>
+                          <li>Access to pre-vetted, high-quality inventory</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </>
             )}
           </section>
