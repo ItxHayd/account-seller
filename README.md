@@ -31,7 +31,7 @@ Assetora was engineered with a "quality-first" approach:
 
 - **Frontend:** React 19, Vite, Tailwind CSS 4.
 - **Interaction:** GSAP (animations), Lenis (smooth scroll).
-- **Architecture:** TypeScript type-safety (strict), WCAG 2.2 AA compliant.
+- **Architecture:** Component-driven with TypeScript type-safety (`noUnusedLocals`, `noUnusedParameters`), WCAG 2.2 AA accessibility target.
 - **Data Layer:** Domain-object API client with mock service support.
 - **Backend:** Supabase (Postgres + Auth + RLS).
 
@@ -48,8 +48,8 @@ Assetora was engineered with a "quality-first" approach:
 
 ```bash
 # Clone the repository
-git clone https://github.com/assetora/assetora.git
-cd assetora
+git clone git@github.com:ItxHayd/account-seller.git
+cd account-seller
 
 # Install dependencies
 npm install
